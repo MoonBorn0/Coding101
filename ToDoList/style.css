@@ -1,0 +1,87 @@
+:root {
+  --primary-color: #10b981;
+  --primary-dark: #059669;
+  --bg-gradient: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --text-dark: #1f2937;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+.app-container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+.glass-header, .glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+
+.glass-header {
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.glass-card { padding: 30px; }
+
+h1 { margin: 0; color: var(--primary-color); font-weight: 600; }
+h2 { margin-top: 0; }
+
+input {
+  padding: 12px 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  margin-right: 10px;
+  outline: none;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+}
+input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+
+button {
+  padding: 12px 20px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(16,185,129, 0.3); }
+.secondary-btn { background: #6b7280; }
+.danger-btn { background: #ef4444; }
+
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+#welcome-msg { margin-right: 15px; font-weight: 600; font-size: 1.1rem; }
+
+.add-todo-container { display: flex; margin-bottom: 25px; }
+.add-todo-container input { flex: 1; margin-right: 15px; }
+
+ul { list-style-type: none; padding: 0; }
+li {
+  background: white;
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  font-size: 1.1rem;
+}

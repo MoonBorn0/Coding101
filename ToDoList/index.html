@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gelişmiş Görev Yöneticisi</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="glass-header">
+      <h1>📋 Görev Yöneticisi</h1>
+      
+      <!-- GİRİŞ YAPMAMIŞ KULLANICI EKRANI -->
+      <div id="auth-section">
+        <input type="text" id="username" placeholder="Kullanıcı Adı">
+        <input type="password" id="password" placeholder="Şifre">
+        <button id="login-btn" onclick="login()">Giriş Yap</button>
+        <button id="register-btn" onclick="register()" class="secondary-btn">Kayıt Ol</button>
+      </div>
+
+      <!-- GİRİŞ YAPMIŞ KULLANICI EKRANI -->
+      <div id="user-section" class="hidden">
+        <span id="welcome-msg"></span>
+        <button id="logout-btn" onclick="logout()" class="danger-btn">Çıkış Yap</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- GÖREVLER LİSTESİ VE EKLEME KISMI (SADECE GİRİŞ YAPANLARA AÇIK) -->
+      <section id="todo-section" class="hidden glass-card">
+        <h2>Görevlerim</h2>
+        
+        <div class="add-todo-container">
+          <input type="text" id="new-todo-title" placeholder="Yeni bir görev yazın... (Örn: Süt al)">
+          <button onclick="addTodo()">Ekle</button>
+        </div>
+
+        <ul id="todo-list">
+          <!-- Görevler app.js ile buraya eklenecek -->
+        </ul>
+      </section>
+
+      <!-- BİLGİ EKRANI (GİRİŞ YAPMAYANLARA) -->
+      <section id="info-section" class="glass-card text-center">
+        <h2>Hoşgeldiniz!</h2>
+        <p>Görevlerinizi görmek veya yeni görev eklemek için lütfen giriş yapın veya kayıt olun.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

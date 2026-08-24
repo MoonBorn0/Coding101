@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeChat - Discord Style</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- SOCKET.IO CLIENT LIBRARY (Bu olmazsa tarayıcı sunucuya gerçek zamanlı bağlanamaz) -->
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+
+  <!-- GİRİŞ EKRANI -->
+  <div id="auth-screen" class="screen">
+    <div class="auth-box">
+      <h2>VibeChat'e Hoşgeldin</h2>
+      <p>Gerçek zamanlı karanlık lobiye katıl.</p>
+      <input type="text" id="username" placeholder="Kullanıcı Adı">
+      <input type="password" id="password" placeholder="Şifre">
+      <button onclick="login()" class="btn-primary">Giriş Yap</button>
+      <button onclick="register()" class="btn-secondary">Kayıt Ol</button>
+    </div>
+  </div>
+
+  <!-- SOHBET EKRANI -->
+  <div id="chat-screen" class="screen hidden">
+    <!-- SOL KANAL LİSTESİ -->
+    <div class="sidebar">
+      <div class="server-header">
+        <h3>Vibe Sunucusu</h3>
+      </div>
+      <div class="channels">
+        <div class="channel active"># genel-sohbet</div>
+        <div class="channel"># duyurular (Yakında)</div>
+      </div>
+      <div class="user-panel">
+        <div class="user-info">
+          <div class="avatar" id="my-avatar"></div>
+          <span id="welcome-msg"></span>
+        </div>
+        <button onclick="logout()" class="btn-logout">Çıkış</button>
+      </div>
+    </div>
+
+    <!-- SOHBET ALANI -->
+    <div class="chat-area">
+      <div class="chat-header">
+        <span class="hash">#</span> genel-sohbet
+      </div>
+      
+      <div class="messages" id="messages-container">
+        <!-- Mesajlar buraya eklenecek -->
+      </div>
+      
+      <div class="chat-input-wrapper">
+        <input type="text" id="message-input" placeholder="#genel-sohbet kanalına mesaj gönder (Enter'a bas)">
+        <button onclick="sendMessage()" class="btn-send">Gönder</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

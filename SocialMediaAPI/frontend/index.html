@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe - Sosyal Medya</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <div class="app-layout">
+    
+    <!-- SOL MENÜ (Kayıt/Giriş ve Profil) -->
+    <nav class="sidebar">
+      <div class="logo">
+        <h2>Vibe</h2>
+      </div>
+      
+      <!-- GİRİŞ YAPMAMIŞ KULLANICI -->
+      <div id="auth-section">
+        <h3>Hoşgeldin!</h3>
+        <input type="text" id="username" placeholder="Kullanıcı Adı">
+        <input type="password" id="password" placeholder="Şifre">
+        
+        <!-- RESİM YÜKLEME ALANI (KAYIT İÇİN) -->
+        <label class="file-upload-label">
+          <span>Profil Resmi (Opsiyonel)</span>
+          <input type="file" id="profile-image" accept="image/*">
+        </label>
+        
+        <button class="btn-primary" onclick="login()">Giriş Yap</button>
+        <button class="btn-secondary" onclick="register()">Kayıt Ol</button>
+      </div>
+
+      <!-- GİRİŞ YAPMIŞ KULLANICI -->
+      <div id="user-section" class="hidden">
+        <div class="profile-preview">
+          <img id="my-profile-img" src="" alt="Profil">
+          <span id="welcome-msg"></span>
+        </div>
+        <button class="btn-danger" onclick="logout()">Çıkış Yap</button>
+      </div>
+    </nav>
+
+    <!-- ORTA AKIŞ (FEED) -->
+    <main class="feed">
+      <header class="feed-header">
+        <h2>Anasayfa</h2>
+      </header>
+      
+      <!-- GÖNDERİ PAYLAŞMA KUTUSU (Giriş Yapanlara Özel) -->
+      <div id="create-post-box" class="post-box hidden">
+        <div class="post-box-inner">
+          <img id="compose-profile-img" src="" alt="" class="avatar">
+          <textarea id="post-content" placeholder="Neler oluyor?"></textarea>
+        </div>
+        <div class="post-actions">
+          <!-- RESİM YÜKLEME ALANI (GÖNDERİ İÇİN) -->
+          <label class="file-icon">
+            📷 Fotoğraf Ekle
+            <input type="file" id="post-image" accept="image/*">
+          </label>
+          <button class="btn-primary" onclick="createPost()">Gönder</button>
+        </div>
+      </div>
+
+      <!-- AKIŞ (GÖNDERİLER) -->
+      <div id="posts-container">
+        <!-- Gönderiler app.js ile Backend'den çekilip buraya eklenecek -->
+        <p style="padding:20px; text-align:center;">Akışı görmek için giriş yapmalısın.</p>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

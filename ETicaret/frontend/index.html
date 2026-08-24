@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore - API Test Vitrini</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="glass-header">
+      <h1>TechStore</h1>
+      
+      <!-- GİRİŞ YAPMAMIŞ KULLANICI EKRANI -->
+      <div id="auth-section">
+        <input type="text" id="username" placeholder="Kullanıcı Adı">
+        <input type="password" id="password" placeholder="Şifre">
+        <button id="login-btn" onclick="login()">Giriş Yap</button>
+        <button id="register-btn" onclick="register()">Kayıt Ol</button>
+      </div>
+
+      <!-- GİRİŞ YAPMIŞ KULLANICI EKRANI -->
+      <div id="user-section" class="hidden">
+        <span id="welcome-msg"></span>
+        <button id="cart-btn" onclick="viewCart()">🛒 Sepetim</button>
+        <button id="logout-btn" onclick="logout()" style="background:#ef4444;">Çıkış Yap</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ÜRÜNLER LİSTESİ -->
+      <section id="products-section">
+        <h2>Popüler Ürünler</h2>
+        <div id="products-container" class="grid-container">
+          <!-- Ürünler app.js ile buraya (Backend'den) çekilip yazdırılacak -->
+        </div>
+      </section>
+
+      <!-- SEPET EKRANI -->
+      <section id="cart-section" class="hidden">
+        <h2>Sepetim</h2>
+        <button onclick="goBackToProducts()" style="margin-bottom: 20px; background: #6b7280;">← Ürünlere Dön</button>
+        <div id="cart-container" class="cart-list">
+          <!-- Sepet bilgileri buraya gelecek -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
