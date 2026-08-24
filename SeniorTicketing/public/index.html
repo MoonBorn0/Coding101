@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarkan Konseri Bilet Satışı</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <div class="ticket-card">
+    <div class="card-header">
+      <span class="badge">VIP</span>
+      <h2>Tarkan Konseri 2026</h2>
+      <p class="date">🗓️ 15 Ağustos 2026 - Harbiye Açıkhava</p>
+    </div>
+    
+    <div class="card-body">
+      <div class="info-row">
+        <span>Fiyat:</span>
+        <span class="price">1500 ₺</span>
+      </div>
+      
+      <hr>
+      
+      <p class="instruction">Bilet almak için Kullanıcı ID'nizi girin:</p>
+      <!-- Zod Middleware'inin doğrulamasını test etmek için kutu -->
+      <input type="number" id="userId" placeholder="Örn: 45">
+      
+      <button id="buyBtn" onclick="buyTicket()">🎫 Bilet Satın Al</button>
+      
+      <!-- Hata (Zod/Sunucu) veya Başarı mesajlarını basacağımız kutu -->
+      <div id="messageBox" class="message-box hidden"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
