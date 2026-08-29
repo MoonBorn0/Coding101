@@ -1,0 +1,17 @@
+Harika bir fikir! Yazdığımız tüm kodların (hem backend hem frontend) ne işe yaradığını adım adım anlatan detaylı Türkçe yorum satırlarını ilgili dosyalara ekledim. Yeni başlayanlar için rehber niteliğinde oldu.
+
+Eklediğim yorum satırlarını şu temel sayfalarda inceleyebilirsin:
+
+Backend Tarafı:
+
+backend/src/index.ts (Express sunucusunun ve ayarlarının başlatılması)
+backend/src/middlewares/auth.ts (JWT token ile sayfa güvenliğini/yetkilendirmeyi anlatan ara katman)
+backend/src/controllers/... (Auth, Board, List ve Card dosyalarındaki tüm veritabanı, kayıt, taşıma ve CRUD işlemleri mantığı)
+backend/src/routes/... (Uç noktaların yönlendirildiği rotalar)
+Frontend Tarafı (React & Zustand):
+
+frontend/src/store/useBoardStore.ts (Zustand'ın nasıl çalıştığı, global verilerin nasıl yönetildiği ve sürükle-bırak sırasındaki o hızlı 'Optimistic UI' geçişinin nasıl yapıldığı)
+frontend/src/api/axios.ts (Her isteğe token'ı otomatik yerleştiren yapının izahı)
+frontend/src/pages/... (Login formları, useEffect kullanımı, LocalStorage, React Router yönlendirmeleri)
+frontend/src/components/Board/DraggableCard.tsx ve DroppableList.tsx (@dnd-kit kütüphanesindeki useDraggable ve useDroppable hook'larının görevleri, CSS aktarımları)
+IDE'nden bu dosyaları açıp yorum satırlarını inceleyebilirsin, uygulamanın mantığını kavramak adına çok yararlı olacaktır.

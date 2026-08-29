@@ -4,10 +4,12 @@ import { getBoards, createBoard, deleteBoard } from '../controllers/boardControl
 
 const router = Router();
 
+// Bu router içindeki TÜM isteklere (GET, POST, DELETE vb.) token koruması (authenticateToken) ekliyoruz.
+// Yani giriş yapmadan hiç kimse bu endpointlere erişemeyecek.
 router.use(authenticateToken);
 
-router.get('/', getBoards);
-router.post('/', createBoard);
-router.delete('/:id', deleteBoard);
+router.get('/', getBoards); // Kullanıcının panolarını getirir
+router.post('/', createBoard); // Yeni pano oluşturur
+router.delete('/:id', deleteBoard); // İd'si verilen panoyu siler
 
 export default router;

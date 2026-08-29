@@ -2,6 +2,7 @@ import { Response } from 'express';
 import { prisma } from '../db';
 import { AuthRequest } from '../middlewares/auth';
 
+// Belirtilen liste içerisine yeni bir görev (kart) oluşturur.
 export const createCard = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const { title, description, listId } = req.body;
@@ -12,6 +13,7 @@ export const createCard = async (req: AuthRequest, res: Response): Promise<void>
       return;
     }
 
+    // Listenin bağlı olduğu panoyu dahil ederek listeyi çek (Böylece pano sahibini kontrol edebiliriz)
     const list = await prisma.list.findUnique({
       where: { id: listId },
       include: { board: true }
@@ -22,10 +24,12 @@ export const createCard = async (req: AuthRequest, res: Response): Promise<void>
       return;
     }
 
+    // İlgili liste içerisindeki en son sıradaki (order'ı en yüksek olan) kartı bul
     const lastCard = await prisma.card.findFirst({
       where: { listId },
       orderBy: { order: 'desc' },
     });
+    // Yeni eklenen kartın sırasını en sona al (liste boşsa 0 yap)
     const newOrder = lastCard ? lastCard.order + 1 : 0;
 
     const card = await prisma.card.create({
@@ -43,6 +47,7 @@ export const createCard = async (req: AuthRequest, res: Response): Promise<void>
   }
 };
 
+// Kart başlığı ve/veya açıklamasını güncellemek için kullanılır
 export const updateCard = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const cardId = parseInt(req.params.id);
@@ -54,6 +59,7 @@ export const updateCard = async (req: AuthRequest, res: Response): Promise<void>
       include: { list: { include: { board: true } } }
     });
 
+    // Pano sahibinden başkası değiştirmesin diye kontrol
     if (!card || card.list.board.userId !== userId) {
       res.status(404).json({ error: 'Kart bulunamadı veya yetkisiz' });
       return;
@@ -70,6 +76,7 @@ export const updateCard = async (req: AuthRequest, res: Response): Promise<void>
   }
 };
 
+// Kartı kalıcı olarak siler
 export const deleteCard = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const cardId = parseInt(req.params.id);
@@ -92,10 +99,11 @@ export const deleteCard = async (req: AuthRequest, res: Response): Promise<void>
   }
 };
 
+// Aynı liste içerisindeki kartların birbirleriyle yer değiştirmesi (sıralarının güncellenmesi) durumunda tetiklenir
 export const reorderCards = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const listId = parseInt(req.params.listId);
-    const { items } = req.body; // [{ id: 1, order: 0 }, { id: 2, order: 1 }]
+    const { items } = req.body; // Gelen data: [{ id: 1, order: 0 }, { id: 2, order: 1 }]
     const userId = req.user?.userId;
 
     const list = await prisma.list.findUnique({
@@ -108,6 +116,7 @@ export const reorderCards = async (req: AuthRequest, res: Response): Promise<voi
       return;
     }
 
+    // Transaction içerisinde tüm kartların `order` değerlerini frontend'den geldiği sırayla kaydet.
     await prisma.$transaction(
       items.map((item: { id: number; order: number }) =>
         prisma.card.update({
@@ -123,12 +132,14 @@ export const reorderCards = async (req: AuthRequest, res: Response): Promise<voi
   }
 };
 
+// Bir kartın bir listeden çıkarılıp BAŞKA bir listeye sürüklenmesi (drag & drop) sonucunda taşınması
 export const moveCard = async (req: AuthRequest, res: Response): Promise<void> => {
   try {
     const cardId = parseInt(req.params.id);
-    const { sourceListId, targetListId, newOrder } = req.body;
+    const { sourceListId, targetListId, newOrder } = req.body; // Hangi listeden (source), Hangi listeye (target), Kaçıncı sıraya (newOrder) düştü?
     const userId = req.user?.userId;
 
+    // 1. Kartı çek
     const card = await prisma.card.findUnique({
       where: { id: cardId },
       include: { list: { include: { board: true } } }
@@ -139,6 +150,7 @@ export const moveCard = async (req: AuthRequest, res: Response): Promise<void> =
       return;
     }
 
+    // 2. Hedef listeyi çek
     const targetList = await prisma.list.findUnique({
       where: { id: targetListId },
       include: { board: true }
@@ -149,20 +161,20 @@ export const moveCard = async (req: AuthRequest, res: Response): Promise<void> =
       return;
     }
 
-    // Aynı pano içinde mi taşıyoruz?
+    // 3. Aynı pano içinde mi taşıyoruz? Farklı panolara kart sürüklenemez.
     if (card.list.board.id !== targetList.board.id) {
       res.status(400).json({ error: 'Kartlar farklı panolara taşınamaz' });
       return;
     }
 
-    // Kartı hedef listeye ve yeni sıraya geçir. 
-    // Öncesinde diğer kartların sırasını ayarlamak vs. gerekebilir ama basitlik adına sadece sırayı güncelliyoruz.
-    // İdealde hedef listedeki targetOrder ve sonrasındaki kartların order'ı +1 yapılır.
+    // 4. Kartı hedef listeye ve yeni sıraya geçir. 
+    // Öncesinde hedef listedeki, bu yeni sıradan sonraki tüm kartları 1 adım aşağı kaydırıyoruz (order: { increment: 1 })
+    // Sonrasında ise taşınan kartı o hedef listenin o aralığına tam oturtuyoruz. (listId: targetListId, order: newOrder)
     await prisma.$transaction([
       prisma.card.updateMany({
         where: {
           listId: targetListId,
-          order: { gte: newOrder }
+          order: { gte: newOrder } // gte = greater than or equal (büyük veya eşit)
         },
         data: {
           order: { increment: 1 }
