@@ -11,6 +11,7 @@ import Login from './pages/Login';
 import Dashboard from './pages/admin/Dashboard';
 import Categories from './pages/admin/Categories';
 import Products from './pages/admin/Products';
+import Orders from './pages/admin/Orders';
 
 function App() {
   return (
@@ -31,7 +32,7 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path="categories" element={<Categories />} />
           <Route path="products" element={<Products />} />
-          {/* Gelecek sayfalar: /admin/orders */}
+          <Route path="orders" element={<Orders />} />
         </Route>
 
       </Routes>
