@@ -9,6 +9,8 @@ import AdminLayout from './layouts/AdminLayout';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Dashboard from './pages/admin/Dashboard';
+import Categories from './pages/admin/Categories';
+import Products from './pages/admin/Products';
 
 function App() {
   return (
@@ -27,7 +29,9 @@ function App() {
         {/* 2. ADMİN PANELİ - Sidebar içerir */}
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Dashboard />} />
-          {/* Gelecek sayfalar: /admin/categories, /admin/products, /admin/orders */}
+          <Route path="categories" element={<Categories />} />
+          <Route path="products" element={<Products />} />
+          {/* Gelecek sayfalar: /admin/orders */}
         </Route>
 
       </Routes>
